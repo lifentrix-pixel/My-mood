@@ -93,13 +93,51 @@ function renderChoose() {
   enter.textContent = choice.reason ? `Enter for ${choice.minutes} min` : 'Choose a reason to enter';
 }
 
+// Sixty seconds before the feed: "Answer honestly: what am I avoiding?"
+const PAUSE_MS = 60 * 1000;
+let pauseEndsAt = 0;
+let pauseTimer = 0;
+
+function startPause() {
+  pauseEndsAt = Date.now() + PAUSE_MS;
+  setStep('pause');
+  tickPause();
+  pauseTimer = setInterval(tickPause, 250);
+  setTimeout(() => document.getElementById('avoiding').focus(), 400);
+}
+
+function pauseDone() {
+  return Date.now() >= pauseEndsAt;
+}
+
+function tickPause() {
+  const left = Math.max(0, Math.ceil((pauseEndsAt - Date.now()) / 1000));
+  document.getElementById('pause-bar').style.width = `${((60 - left) / 60) * 100}%`;
+  document.getElementById('pause-left').textContent = left ? `${left} seconds left` : 'The minute has passed.';
+  const go = document.getElementById('pause-continue');
+  if (left) {
+    go.disabled = true;
+    go.textContent = `Wait ${left} s`;
+  } else {
+    go.disabled = false;
+    go.textContent = document.getElementById('avoiding').value.trim() ? 'Continue' : 'Continue without answering';
+  }
+}
+
+function avoidingText() {
+  return document.getElementById('avoiding').value.trim();
+}
+
 async function enter() {
-  const enterBtn = document.getElementById('enter');
+  if (!pauseDone()) return;
+  clearInterval(pauseTimer);
+  const enterBtn = document.getElementById('pause-continue');
   enterBtn.disabled = true;
   const label = reasons.find(([id]) => id === choice.reason)[1];
   try {
     const r = await gateRpc('brainrot_gate_choose', {
       s: sessionId, purpose_text: label, pull_text: choice.pull || '', minutes: choice.minutes,
+      avoiding_text: avoidingText(),
     });
     if (!r.ok) return gone();
   } catch {
@@ -120,8 +158,9 @@ async function enter() {
 }
 
 async function turnBack(ramp = '') {
+  clearInterval(pauseTimer);
   try {
-    const r = await gateRpc('brainrot_gate_turn_back', { s: sessionId, ramp });
+    const r = await gateRpc('brainrot_gate_turn_back', { s: sessionId, ramp, avoiding_text: avoidingText() });
     if (!r.ok) return gone();
     if (!ramp) {
       const n = r.turn_backs_week || 1;
@@ -158,8 +197,11 @@ async function init() {
 
   renderChoose();
   renderRamps(null);
-  document.getElementById('enter').addEventListener('click', enter);
+  document.getElementById('enter').addEventListener('click', startPause);
+  document.getElementById('pause-continue').addEventListener('click', enter);
+  document.getElementById('avoiding').addEventListener('input', tickPause);
   document.getElementById('turn-back').addEventListener('click', () => turnBack());
+  document.getElementById('pause-turn-back').addEventListener('click', () => turnBack());
   setStep('choose');
 }
 
