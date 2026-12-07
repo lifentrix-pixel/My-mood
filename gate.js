@@ -98,30 +98,40 @@ const PAUSE_MS = 60 * 1000;
 let pauseEndsAt = 0;
 let pauseTimer = 0;
 
+// The minute only starts once the answer is written down (pauseEndsAt 0 = not started).
 function startPause() {
-  pauseEndsAt = Date.now() + PAUSE_MS;
+  pauseEndsAt = 0;
   setStep('pause');
   tickPause();
-  pauseTimer = setInterval(tickPause, 250);
   setTimeout(() => document.getElementById('avoiding').focus(), 400);
 }
 
 function pauseDone() {
-  return Date.now() >= pauseEndsAt;
+  return pauseEndsAt > 0 && Date.now() >= pauseEndsAt;
 }
 
 function tickPause() {
+  const go = document.getElementById('pause-continue');
+  if (!pauseEndsAt) {
+    document.getElementById('pause-bar').style.width = '0%';
+    document.getElementById('pause-left').textContent = 'The minute starts once you’ve written it down.';
+    go.disabled = !avoidingText();
+    go.textContent = 'Start the minute';
+    return;
+  }
   const left = Math.max(0, Math.ceil((pauseEndsAt - Date.now()) / 1000));
   document.getElementById('pause-bar').style.width = `${((60 - left) / 60) * 100}%`;
-  document.getElementById('pause-left').textContent = left ? `${left} seconds left` : 'The minute has passed.';
-  const go = document.getElementById('pause-continue');
-  if (left) {
-    go.disabled = true;
-    go.textContent = `Wait ${left} s`;
-  } else {
-    go.disabled = false;
-    go.textContent = document.getElementById('avoiding').value.trim() ? 'Continue' : 'Continue without answering';
-  }
+  document.getElementById('pause-left').textContent = left ? `${left} seconds left. Stay with what you wrote.` : 'The minute has passed.';
+  go.disabled = left > 0;
+  go.textContent = left ? `Wait ${left} s` : 'Continue';
+}
+
+function pauseButton() {
+  if (pauseEndsAt) return enter();
+  if (!avoidingText()) return;
+  pauseEndsAt = Date.now() + PAUSE_MS;
+  tickPause();
+  pauseTimer = setInterval(tickPause, 250);
 }
 
 function avoidingText() {
@@ -198,7 +208,7 @@ async function init() {
   renderChoose();
   renderRamps(null);
   document.getElementById('enter').addEventListener('click', startPause);
-  document.getElementById('pause-continue').addEventListener('click', enter);
+  document.getElementById('pause-continue').addEventListener('click', pauseButton);
   document.getElementById('avoiding').addEventListener('input', tickPause);
   document.getElementById('turn-back').addEventListener('click', () => turnBack());
   document.getElementById('pause-turn-back').addEventListener('click', () => turnBack());
