@@ -95,14 +95,15 @@ button, a { font: inherit; -webkit-tap-highlight-color: transparent; }
 .gate[data-step="choose"] [data-panel="choose"],
 .gate[data-step="entered"] [data-panel="entered"],
 .gate[data-step="turned"] [data-panel="turned"],
+.gate[data-step="pause"] [data-panel="pause"],
 .gate[data-step="gone"] [data-panel="gone"] { display: flex; animation: rise .5s ease-out both; }
-[data-panel="entered"], [data-panel="turned"], [data-panel="gone"] { margin-top: 300px; min-height: calc(100dvh - 300px); padding: 0 22px 26px; gap: 14px; }
+[data-panel="entered"], [data-panel="turned"], [data-panel="gone"], [data-panel="pause"] { margin-top: 300px; min-height: calc(100dvh - 300px); padding: 0 22px 26px; gap: 14px; }
 
 .heading { display: flex; flex-direction: column; gap: 4px; }
 .eyebrow { font-family: Cinzel, Georgia, serif; font-size: 11px; letter-spacing: .18em; color: #c9c1b0; }
 .eyebrow.gold { color: var(--gold); }
 h1 { font-size: 28px; font-weight: 650; letter-spacing: -.02em; color: var(--cream); line-height: 1.15; }
-[data-panel="entered"] h1, [data-panel="turned"] h1, [data-panel="gone"] h1 { font-size: 30px; }
+[data-panel="entered"] h1, [data-panel="turned"] h1, [data-panel="gone"] h1, [data-panel="pause"] h1 { font-size: 30px; }
 .copy { font-size: 15px; line-height: 1.5; color: #d6d0e2; }
 .hint { font-size: 13px; color: var(--muted); }
 
@@ -139,3 +140,15 @@ a.primary { background: var(--parchment); }
 .recap dd { text-align: right; }
 
 button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Pause before the feed */
+.gate[data-step="pause"] .glow, .gate[data-step="pause"] .lantern { opacity: .55; }
+.gate[data-step="pause"] .mist { opacity: .45; }
+#avoiding {
+  width: 100%; min-height: 110px; padding: 12px 14px; resize: vertical;
+  border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 16px; line-height: 1.45;
+}
+#avoiding:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pause-clock { height: 3px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.pause-clock span { display: block; height: 100%; width: 0; background: var(--gold); transition: width 1s linear; }

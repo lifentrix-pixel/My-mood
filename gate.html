@@ -46,6 +46,20 @@
       </div>
     </section>
 
+    <!-- Pause: sixty seconds before the feed -->
+    <section class="panel" data-panel="pause" aria-labelledby="pause-title">
+      <span class="eyebrow gold">STOP BEFORE THE FEED</span>
+      <h1 id="pause-title">Sixty seconds.</h1>
+      <label class="copy" for="avoiding">Answer honestly: what am I avoiding?</label>
+      <textarea id="avoiding" rows="4" placeholder="Write whatever is true right now."></textarea>
+      <div class="pause-clock" aria-hidden="true"><span id="pause-bar"></span></div>
+      <p class="hint" id="pause-left" aria-live="polite">60 seconds left</p>
+      <div class="actions">
+        <button type="button" class="primary" id="pause-continue" disabled>Wait 60 s</button>
+        <button type="button" class="secondary" id="pause-turn-back">Turn back</button>
+      </div>
+    </section>
+
     <!-- Entered -->
     <section class="panel" data-panel="entered" aria-labelledby="entered-title">
       <span class="eyebrow gold">THE GATE OPENS</span>
