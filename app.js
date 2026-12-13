@@ -2555,6 +2555,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof initFirebase === 'function') initFirebase();
   initDreams();
   initMeditate();
+  if (typeof initCycles === 'function') initCycles();
   initTimer();
   initMedication();
   initTodos();
