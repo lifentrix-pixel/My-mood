@@ -289,8 +289,13 @@
     <!-- Meditate View -->
     <section id="view-meditate" class="view">
       <div class="view-header">
-        <h1>Meditative Cleaning</h1>
-        <p class="subtitle">Clean body, clear mind</p>
+        <h1 id="med-view-title">Meditative Cleaning</h1>
+        <p class="subtitle" id="med-view-subtitle">Clean body, clear mind</p>
+      </div>
+
+      <div class="med-mode-switch" role="group" aria-label="Session type">
+        <button type="button" data-med-mode="classic" aria-pressed="true">🧹 Meditative cleaning</button>
+        <button type="button" data-med-mode="cycle" aria-pressed="false">🔄 Custom cycle</button>
       </div>
 
       <!-- Setup Screen -->
@@ -368,6 +373,72 @@
             </div>
           </div>
           <button id="med-save-btn" class="med-begin-btn">Save</button>
+        </div>
+      </div>
+
+      <!-- Custom cycle: setup -->
+      <div id="cyc-setup" class="hidden">
+        <div class="med-setup-card cyc-setup-card">
+          <div class="med-setup-label">Your activities take turns, each with its own sound</div>
+          <div id="cyc-presets" class="cyc-presets hidden"></div>
+          <div id="cyc-steps" class="cyc-steps"></div>
+          <button type="button" id="cyc-add-step" class="cyc-add-step">+ Add activity</button>
+          <div class="cyc-options">
+            <label class="cyc-rounds-label">Rounds
+              <select id="cyc-rounds" class="cyc-select">
+                <option value="0">Until I stop</option>
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option>
+              </select>
+            </label>
+            <span id="cyc-round-length" class="cyc-muted"></span>
+          </div>
+          <button type="button" id="cyc-save-preset" class="cyc-link-btn">☆ Save this cycle</button>
+        </div>
+        <button id="cyc-begin-btn" class="med-begin-btn cyc-begin-btn">
+          <span class="med-begin-icon">🔄</span>
+          <span>Begin Cycle</span>
+        </button>
+      </div>
+
+      <!-- Custom cycle: running -->
+      <div id="cyc-active" class="hidden">
+        <div class="med-phase-container cyc-phase-container">
+          <div class="med-phase-label" id="cyc-step-icon">⏱</div>
+          <div class="med-phase-name cyc-step-name" id="cyc-step-name"></div>
+          <div class="med-round" id="cyc-step-meta"></div>
+          <div class="med-timer-wrap">
+            <svg class="med-timer-svg" viewBox="0 0 200 200">
+              <circle class="med-timer-bg" cx="100" cy="100" r="90" />
+              <circle class="med-timer-ring cyc-timer-ring" id="cyc-timer-ring" cx="100" cy="100" r="90" />
+            </svg>
+            <div class="med-timer-text" id="cyc-timer-text">0:00</div>
+          </div>
+          <div class="cyc-next" id="cyc-next"></div>
+          <div class="med-sound-controls">
+            <span class="cyc-sound-name" id="cyc-sound-name"></span>
+            <button class="med-sound-btn" id="cyc-mute-btn" title="Toggle sound">🔊</button>
+            <input type="range" id="cyc-vol-slider" min="0" max="100" value="50" class="med-vol-slider" aria-label="Volume">
+          </div>
+          <div class="cyc-active-actions">
+            <button id="cyc-skip-btn" class="med-end-btn">Skip to next</button>
+            <button id="cyc-end-btn" class="med-end-btn">End Cycle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom cycle: done -->
+      <div id="cyc-complete" class="hidden">
+        <div class="med-complete-card">
+          <div class="med-complete-icon">✦</div>
+          <h2 class="med-complete-title">Cycle Complete</h2>
+          <div class="med-complete-stats">
+            <div class="med-stat"><span class="med-stat-val" id="cyc-stat-time">0</span><span class="med-stat-label">minutes</span></div>
+            <div class="med-stat"><span class="med-stat-val" id="cyc-stat-rounds">0</span><span class="med-stat-label">rounds</span></div>
+          </div>
+          <div id="cyc-breakdown" class="cyc-breakdown"></div>
+          <button id="cyc-save-btn" class="med-begin-btn cyc-begin-btn">Save to my log</button>
+          <button id="cyc-discard-btn" class="cyc-link-btn">Discard</button>
         </div>
       </div>
 
@@ -1690,6 +1761,7 @@
   <script src="dreams.js"></script>
   <script src="timer.js"></script>
   <script src="meditation.js"></script>
+  <script src="cycles.js"></script>
   <script src="food.js"></script>
   <script src="insights.js"></script>
   <script src="sync.js"></script>

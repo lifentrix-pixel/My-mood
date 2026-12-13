@@ -8120,3 +8120,48 @@ body.in-dreamland #sub-nav { display: none !important; }
 .cc-after { font-weight: 600; }
 .cc-item em { display: block; margin-top: 2px; color: #fde68a; font-size: 12px; }
 .cc-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }
+
+/* ── Custom cycle ── */
+.med-mode-switch { display: flex; gap: 4px; padding: 4px; margin: 0 0 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.med-mode-switch button { flex: 1; border: 0; background: transparent; color: var(--text2); font: inherit; font-size: 13px; font-weight: 600; padding: 9px 8px; border-radius: 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.med-mode-switch button[aria-pressed="true"] { background: var(--surface3); color: var(--text); }
+#view-meditate:has(#med-active:not(.hidden)) .med-mode-switch,
+#view-meditate:has(#med-complete:not(.hidden)) .med-mode-switch { display: none; }
+.cyc-hide { display: none !important; }
+.cyc-setup-card { text-align: left; padding: 16px; }
+.cyc-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.cyc-step { min-width: 0; border: 1px solid var(--border); border-left: 4px solid var(--cyc-color); border-radius: 10px; padding: 10px 12px; background: var(--surface2); }
+.cyc-step-head { display: flex; align-items: center; gap: 8px; }
+.cyc-step-num { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--cyc-color); color: #15131f; }
+.cyc-select { flex: 1; min-width: 0; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font: inherit; font-size: 14px; }
+.cyc-remove { flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--text2); font-size: 15px; cursor: pointer; }
+.cyc-step-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 8px; }
+.cyc-duration { margin-top: 0; gap: 8px; }
+.cyc-duration .med-dur-btn { width: 34px; height: 34px; font-size: 18px; }
+.cyc-sound-pick { display: flex; align-items: center; gap: 6px; flex: 1 1 150px; min-width: 0; }
+.cyc-preview-btn { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--accent); font-size: 12px; cursor: pointer; }
+.cyc-preview-btn.playing { background: var(--accent); color: #15131f; border-color: var(--accent); }
+.cyc-add-step { width: 100%; margin-top: 10px; padding: 11px; border: 1.5px dashed var(--border); border-radius: 10px; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.cyc-options { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.cyc-rounds-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text2); }
+.cyc-rounds-label .cyc-select { flex: none; }
+.cyc-muted { color: var(--text2); font-size: 13px; }
+.cyc-link-btn { display: block; margin: 12px auto 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 6px 10px; }
+.cyc-presets { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cyc-presets-label { width: 100%; font-size: 12px; color: var(--text2); }
+.cyc-chip { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; background: var(--surface2); overflow: hidden; }
+.cyc-chip button { border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+.cyc-chip .cyc-chip-del { color: var(--text2); padding: 6px 9px 6px 2px; }
+.cyc-begin-btn { background: linear-gradient(135deg, var(--accent2), var(--accent)); }
+.cyc-begin-btn[disabled] { opacity: 0.5; }
+#cyc-active { position: relative; border-radius: 20px; background: radial-gradient(120% 80% at 50% 20%, color-mix(in srgb, var(--cyc-color, #a78bfa) 22%, transparent), transparent 70%); transition: background 1.2s; }
+#cyc-active.cyc-step-change .cyc-phase-container { animation: cycPulse .8s ease; }
+@keyframes cycPulse { from { opacity: .35; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.cyc-step-name { color: var(--cyc-color, var(--accent)); }
+.cyc-timer-ring { stroke: var(--cyc-color, var(--accent)); stroke-dasharray: 565.49; transition: stroke .8s; }
+.cyc-next { margin-top: 10px; color: var(--text2); font-size: 14px; }
+.cyc-sound-name { font-size: 13px; color: var(--text2); margin-right: 4px; white-space: nowrap; }
+.cyc-active-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.cyc-breakdown { margin: 8px 0 16px; text-align: left; }
+.cyc-breakdown-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { #cyc-active.cyc-step-change .cyc-phase-container { animation: none; } }
